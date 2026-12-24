@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#186b58">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Wanderlist">
+<meta name="description" content="A private on-device travel notebook for multi-day trips, saved places and Amap navigation.">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+<title>Wanderlist — Your travel notebook</title>
+</head>
+<body>
+<header><div class="brand"><img src="./icon-192.png" width="38" height="38" alt=""><div>Wanderlist<span>TRAVEL NOTEBOOK</span></div></div><div class="connection" id="status">Opening…</div></header>
+<main id="content" aria-live="polite"></main>
+<nav class="nav" aria-label="Main navigation">
+<button data-view="trips"><span class="nav-icon">▤</span>Trips</button>
+<button data-view="places"><span class="nav-icon">♧</span>Places</button>
+<button data-view="imports"><span class="nav-icon">＋</span>Imports</button>
+<button data-view="map"><span class="nav-icon">⌖</span>Amap</button>
+<button data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+</nav>
+<dialog id="editor"><form id="form"><div class="dialog-head"><h2 id="formTitle"></h2><button id="closeForm" type="button" class="plain" aria-label="Close">✕</button></div><div id="fields"></div><div id="formError" role="alert" class="error"></div><div class="dialog-actions"><button type="button" id="cancelForm">Cancel</button><button class="primary" type="submit" id="saveForm">Save</button></div></form></dialog>
+<dialog id="confirmBox"><form method="dialog"><h2 id="confirmTitle">Confirm change</h2><p id="confirmText"></p><div class="dialog-actions"><button value="cancel">Cancel</button><button value="ok" class="primary">Continue</button></div></form></dialog>
+<input id="backupFile" type="file" accept="application/json,.json" hidden>
+<div id="toast" role="status"></div>
+<script src="./app.js" defer></script>
+</body></html>

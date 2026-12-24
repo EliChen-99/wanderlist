@@ -1,0 +1,7 @@
+# Keep exported personal trip data and credentials out of source control.
+*backup*.json
+*.env
+.env.*
+*.pdf
+*.zip
+private/
