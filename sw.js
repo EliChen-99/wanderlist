@@ -1,8 +1,8 @@
 "use strict";
-const VERSION="wanderlist-pages-v1-67d4f805104e";
+const VERSION="wanderlist-pages-v2-swipe-quickadd";
 const CACHE_KEY=VERSION+"-"+self.registration.scope;
 const urls=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon-192.png","./icon-512.png"].map(p=>new URL(p,self.registration.scope).href);
-self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_KEY);await cache.addAll(urls);await self.skipWaiting()})()));
+self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_KEY);await cache.addAll(urls.map(url=>new Request(url,{cache:"reload"})));await self.skipWaiting()})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith("wanderlist-pages-")&&key.endsWith(self.registration.scope)&&key!==CACHE_KEY)await caches.delete(key)}await self.clients.claim()})()));
 self.addEventListener("fetch",event=>{
  const req=event.request,u=new URL(req.url);if(req.method!=="GET"||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;

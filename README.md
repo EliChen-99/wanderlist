@@ -8,6 +8,7 @@ A static, installable, offline-first travel notebook. This repository contains *
 - To transfer an existing Wanderlist workspace, export its JSON from Settings → Export backup. In the standalone app select Settings → Import backup and choose the file. Files are read locally; no server receives them.
 - Make regular JSON backups. Local browser storage may be cleared by the browser or operating system. Different devices and the original synced app do not automatically sync.
 - Create trips, edit days and events, save places, add them to plans, review social-post drafts, and export an itinerary.
+- Swipe the date cards to browse days; tap a day or swipe across its itinerary to switch. Use Quick add to enter a place or address and time, reuse saved place details or review a new draft, and insert it into the selected day. New addresses require manual verification in Amap; the static app does not geocode automatically.
 - Amap: search places, open map markers, and route between saved coordinates. The external Amap app or website provides live results. The offline schematic is not a geographic navigation map. Use GCJ-02 for Amap coordinates.
 - Paste social post share text/captions to extract draft names and addresses. Verify manually. Link-only posts cannot be scraped by this static application.
 
